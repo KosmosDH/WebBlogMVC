@@ -48,7 +48,7 @@ namespace WebBlogMVC.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("BlogPosts");
+                    b.ToTable("BlogPosts", (string)null);
                 });
 
             modelBuilder.Entity("WebBlogMVC.Data.Models.Comment", b =>
@@ -78,7 +78,7 @@ namespace WebBlogMVC.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
                 });
 
             modelBuilder.Entity("WebBlogMVC.Data.Models.User", b =>
@@ -112,7 +112,7 @@ namespace WebBlogMVC.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("WebBlogMVC.Data.Models.BlogPost", b =>

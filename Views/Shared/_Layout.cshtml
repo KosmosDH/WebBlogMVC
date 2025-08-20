@@ -1,16 +1,24 @@
-﻿<!DOCTYPE html>
+﻿﻿@{
+    ViewBag.HasBreadcrumb = IsSectionDefined("Breadcrumb");
+}
 
+<!DOCTYPE html>
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
-    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <title>@(ViewBag.Title ?? "Without title")</title>
 </head>
 <body>
-    <main>
+    <header>
+        <partial name="_NavigationPartial" />
+        <partial name="_BreadcrumbPartial" />
+    </header>
+    <main class="container-md">
         @RenderBody()
     </main>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", false)
 </body>
 </html>
