@@ -130,6 +130,10 @@ namespace WebBlogMVC.Controllers
                 foreach (Comment comment in comments)
                     _commentService.DeleteComment(comment);
             }
+            else
+            {
+                return RedirectToAction("Index"); 
+            }
             if (isDeleted)
                 return RedirectToAction("MyPosts"); 
             else
