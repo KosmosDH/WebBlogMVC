@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebBlogMVC.Data.Models;
+using WebBlogMVC.Filters;
 using WebBlogMVC.Models.DTO;
 using WebBlogMVC.Models.Utils;
 using WebBlogMVC.Services;
@@ -28,6 +29,7 @@ namespace WebBlogMVC.Controllers
         }
 
         [HttpPost]
+        [AuthFilter]
         public IActionResult CreatePost([FromForm] BlogPostDTO blogPostDTO)
         {
             if (!ModelState.IsValid)

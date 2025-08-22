@@ -65,6 +65,7 @@ namespace WebBlogMVC.Controllers
         }
 
         [HttpGet]
+        [AuthFilter]
         public IActionResult MyPosts()
         {
 
@@ -112,6 +113,7 @@ namespace WebBlogMVC.Controllers
         }
 
         [HttpPost]
+        [AuthFilter]
         public IActionResult DeletePost([FromRoute] int? id)
         {
             bool isDeleted = false;
@@ -129,7 +131,7 @@ namespace WebBlogMVC.Controllers
                     _commentService.DeleteComment(comment);
             }
             if (isDeleted)
-                return RedirectToAction("OwnPosts"); 
+                return RedirectToAction("MyPosts"); 
             else
                 return NotFound();
         }
