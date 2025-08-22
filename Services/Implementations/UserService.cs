@@ -16,5 +16,6 @@ namespace WebBlogMVC.Services.Implementations
         {
             return _database.Users.Find(userId);
         }
+
     }
 }

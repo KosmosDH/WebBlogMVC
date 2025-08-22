@@ -1,0 +1,97 @@
+﻿﻿@using WebBlogMVC.Data.Models
+﻿@using WebBlogMVC.Models.Views
+﻿@using WebBlogMVC.Models.DTO
+@using WebBlogMVC.Services
+
+@model PostViewModel
+@inject ICommentService reviewService
+@inject IUserService userService
+
+@{
+    ViewBag.Title = "Post";
+    BlogPost post = Model.BlogPost;
+    User user = Model.User;
+}
+
+<span class="text-primary">
+    @@@userService.GetUserById((int)post.UserId)!.Username
+</span>
+
+<p class="fs-4">@post.Title</p>
+<hr />
+
+<p>
+    @if (post.Content is not null)
+    {
+        <text>@post.Content</text>
+    }
+    else
+    {
+        <i class="text-secondary">Without text...</i>
+    }
+</p>
+
+<form asp-controller="Home" asp-action="DeletePost" asp-route-id="@post.Id" method="post">
+
+    @if (user != null && userService.GetUserById((int)post.UserId)!.Id == user.Id)
+    {
+        <button class="btn btn-danger" type="submit">Delete Post</button>
+    }
+</form>
+
+@{
+    IList<Comment> comments = reviewService.GetCommentsByProductId(post.Id);
+}
+
+@if (comments.Count > 0)
+{
+    <hr />
+    <p class="fs-4">Comments</p>
+    <hr />
+
+    @foreach (Comment comment in comments)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                <span>
+                    @try
+                    {
+                        <b>Author</b>@userService.GetUserById((int)comment.UserId).Username
+                    }
+                    catch (Exception)
+                    {
+                        <b>Author Not found</b>
+                    }
+                </span> 
+            </div>
+            <div class="card-body">
+                <span>
+                    @comment.Content
+                </span>
+            </div>
+        </div>
+    }
+}
+
+@if (Model.Comment is not null)
+{
+    <p class="fs-4">Leave a comment</p>
+    <hr />
+
+    @using (Html.BeginForm("CreateComment", "Home", new { id = post.Id }))
+    {
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Comment.Content, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(m => m.Comment.Content, new
+                {
+                    htmlAttributes = new { @class = "form-control" }
+                })
+            @Html.ValidationMessageFor(m => m.Comment.Content, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            <button class="btn btn-primary" type="submit">
+                Leave a comment
+            </button>
+        </div>
+    }
+}

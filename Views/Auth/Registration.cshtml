@@ -1,7 +1,10 @@
 ﻿﻿
 @model NewUserDTO
 
-<p class="fs-4">Регистрация</p>
+@{
+    ViewBag.Title = "Registration";
+}
+<p class="fs-4">Registration</p>
 <hr />
 
 @if (ViewBag.ErrorMessage != null)
@@ -12,8 +15,8 @@
 }
 
 <p>
-    Если у Вас уже есть аккаунт, Вы можете 
-    <a asp-controller="Auth" asp-action="Authorization">авторизоваться</a>.
+    If you have an account, you can
+    <a asp-controller="Auth" asp-action="Authorization">log in</a>.
 </p>
 <hr />
 
@@ -24,21 +27,21 @@
         <span class="text-danger" asp-validation-for="Username"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Email">Адрес электронной почты:</label>
+        <label class="form-label" asp-for="Email">Email address:</label>
         <input class="form-control" asp-for="Email" />
         <span class="text-danger" asp-validation-for="Email"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Password">Пароль:</label>
+        <label class="form-label" asp-for="Password">Password:</label>
         <input class="form-control" asp-for="Password" />
         <span class="text-danger" asp-validation-for="Password"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="ConfirmPassword">Подтверждение пароля:</label>
+        <label class="form-label" asp-for="ConfirmPassword">Password confirmation:</label>
         <input class="form-control" asp-for="ConfirmPassword" />
         <span class="text-danger" asp-validation-for="ConfirmPassword"></span>
     </div>
     <div class="mb-3">
-        <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+        <button class="btn btn-primary" type="submit">Register</button>
     </div>
 </form>

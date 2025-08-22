@@ -1,0 +1,13 @@
+﻿﻿@using WebBlogMVC.Data.Models
+@model IList<BlogPost>
+
+@{
+    ViewBag.Title = "My posts";
+}
+
+<div class="row g-3">
+    @foreach (BlogPost post in Model)
+    {
+        <partial name="Components/PostCardPartial" model="post" />
+    }
+</div>
